@@ -222,7 +222,7 @@ const SUBJ={fj:"General Membership Sign-up",fs:"Sponsorship Inquiry",fr:"Positio
 $("#pages").innerHTML=Object.entries(PG).map(([k,v])=>`<main class="pg" data-p="${k}">${v}</main>`).join("");
 /* hero variants — prototype picker: axis = photographic / technical / editorial */
 const L=(a,b)=>`<h1><span class="ln"><span style="--i:0">${a}</span></span><span class="ln"><span style="--i:1">${b}</span></span></h1>`;
-const EB='<div class="mono eb">Carleton Architecture Competitions Club</div>',PP="Real-world design experience through architecture competitions.",BT='<div class="bt"><span class="mg"><a class="btn" href="#/join">Get involved</a></span><span class="mg"><a class="btn g" href="#/about">Our mandate</a></span></div>',HD=L("Test your ideas","against the world.");
+const EB='<div class="mono eb">Carleton Architecture Competitions Club</div>',PP="Real-world design experience through architecture competitions.",BT='<div class="bt"><span class="mg"><a class="btn" href="#/join">Get involved</a></span><span class="mg"><a class="btn g" href="#/about">Our mandate</a></span></div>',HD=L("Carleton&rsquo;s First","Competitions Club");
 const HERO=`<header class="hero v3"><div class="bgp"></div><div class="w">${HD}<div class="hrow"><a class="hnl" target="_blank" rel="noopener" href="https://airtable.com/appsBr7VrzIt9jtvh/pagyj6xdzOn5TLfe6/form"><span>The CACC newsletter</span>Competitions, workshops and events, monthly. <b>Sign up ↗</b></a></div></div></header>`;
 const stage=$("#stage");
 const ready=new Promise(r=>{const m=getComputedStyle(document.documentElement).getPropertyValue("--wood").match(/url\("?([^")]+)"?\)/);if(!m)return r();const im=new Image();im.src=m[1];(im.decode?im.decode():Promise.resolve()).then(r,r);setTimeout(r,3500)});
