@@ -294,8 +294,8 @@ const AT="https://airtable.com/appsBr7VrzIt9jtvh/pag2lT5H4Ty5697jc/form";
 function atUrl(f){const g=n=>(f.elements[n]||{}).value||"",p=[];const add=(k,v)=>{if(v)p.push("prefill_"+encodeURIComponent(k).replace(/%20/g,"+")+"="+encodeURIComponent(v))};
 if(f.id=="fs"){add("Your name",g("name"));add("Email",g("email"));add("Company / organization",g("org"));add("Website",g("web"));add("Interested in",g("type"));add("Tell us about your goals",g("notes"));return "https://airtable.com/appsBr7VrzIt9jtvh/pagP5HrqpqrMXZxNT/form?"+p.join("&")}
 add("Full name",g("name"));add("Email",g("email"));add("Program",g("program"));add("Year of study",g("year"));
-if(f.id=="fj"){add("Position","General / any role");add("Why are you interested?","General member sign-up. Interested in: "+g("interest"))}
-else{add("Position",g("role").replace(/ \(×2\)/,""));add("Portfolio link",g("link"));add("Why are you interested?",g("notes"))}
+if(f.id=="fj"){add("Roles applying for","General member (any role)");add("Why are you interested?","General member sign-up. Interested in: "+g("interest"))}
+else{add("Roles applying for",g("role").replace(/ \(×2\)/,""));add("Portfolio link",g("link"));add("Why are you interested?",g("notes"))}
 return AT+(p.length?"?"+p.join("&"):"")}
 $$("form:not(#dv)").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();f.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));let er=f.querySelector(".aterr");if(er)er.remove();
 if(!f.checkValidity()){const bad=[...f.querySelectorAll(":invalid")];bad.forEach(x=>{x.classList.add("bad");x.style.outline="2px solid #d9542b";x.style.outlineOffset="2px";x.addEventListener("input",()=>{x.style.outline="";x.classList.remove("bad")},{once:true});x.addEventListener("change",()=>{x.style.outline="";x.classList.remove("bad")},{once:true})});
